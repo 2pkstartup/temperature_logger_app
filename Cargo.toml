@@ -1,0 +1,20 @@
+[package]
+name = "temperature-logger"
+version = "1.1.0"
+edition = "2021"
+description = "Ovládací aplikace pro Temperature Logger (RP2040 + W25Q64 + 2× AHT10)"
+
+[dependencies]
+eframe = "0.28"
+egui_extras = "0.28"
+serialport = "4"
+csv = "1"
+rust_xlsxwriter = "0.72"
+chrono = "0.4"
+chrono-tz = "0.10"
+rfd = "0.14"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
