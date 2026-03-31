@@ -192,6 +192,16 @@ fn serial_thread_fn(
     }
     let _ = port.clear(serialport::ClearBuffer::Input);
 
+    // Automatická synchronizace času po připojení
+    let time_bytes = make_time_sync_bytes();
+    match port.write_all(&time_bytes) {
+        Ok(_) => send_evt(&evt_tx, &ctx, Evt::Status(
+            if measuring { "Připojeno – měření běží, čas synchronizován".into() }
+            else { "Připojeno, čas synchronizován".into() }
+        )),
+        Err(_) => {}
+    }
+
     loop {
         // ── Příkazy ──
         match cmd_rx.try_recv() {
